@@ -6,7 +6,7 @@ No Composer, no external libraries, and no `qpdf` required.
 
 ## Features
 
-- **Single-File Deployment** — Drop `pdf_signer.php` onto any PHP 7.4+ server and open it in a browser.
+- **Single-File Deployment** — Drop `index.php` onto any PHP 7.4+ server and open it in a browser.
 - **Full PDF 1.0–1.7 Support** — Parses both classic `xref` tables (PDF 1.0–1.4) and modern PDF 1.5+ compressed cross-reference streams (`/Type /XRef`) and object streams (`/Type /ObjStm`), including FlateDecode and PNG Predictor 12 decoding.
 - **Incremental PDF Signing** — Preserves original document bytes and prior signatures via valid PDF incremental updates (with automatic `qpdf` normalization only if installed).
 - **Auto-Detected Defaults** — Pre-fills Organization Name (server hostname), Signer Name (root domain, handling multi-part TLDs like `.com.bd`), Location (`Dhaka, Bangladesh`), and Contact Info (`info@<domain>`).
@@ -29,9 +29,9 @@ No Composer, no external libraries, and no `qpdf` required.
 
 ## Installation & Usage
 
-1. Upload `pdf_signer.php` to your web server directory (e.g., `/var/www/html/sign/pdf_signer.php` or `public_html/pdf_signer.php`).
+1. Upload `index.php` to your web server directory (e.g., `/var/www/html/sign/index.php` or `public_html/index.php`).
 2. Ensure the directory is writable by the web server user if you want `serial.txt` logging enabled.
-3. Open `https://your-domain.com/pdf_signer.php` in your browser.
+3. Open `https://your-domain.com/index.php` in your browser.
 
 ### Signing a PDF
 
@@ -48,7 +48,7 @@ No Composer, no external libraries, and no `qpdf` required.
 
 ## Security Recommendations
 
-- **Protect `serial.txt`** — Block direct web access to the log file if `pdf_signer.php` is hosted in a public web root:
+- **Protect `serial.txt`** — Block direct web access to the log file if `index.php` is hosted in a public web root:
 
   **Apache (`.htaccess`)**
   ```apache
@@ -76,7 +76,7 @@ No Composer, no external libraries, and no `qpdf` required.
 
 ## Configuration Constants
 
-You can adjust limits at the top of `pdf_signer.php`:
+You can adjust limits at the top of `index.php`:
 
 ```php
 date_default_timezone_set('Asia/Dhaka');   // Timezone for logs & PDF timestamps
